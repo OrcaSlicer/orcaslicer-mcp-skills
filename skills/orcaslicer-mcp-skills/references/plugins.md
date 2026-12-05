@@ -8,11 +8,10 @@ tab or post-processing step that stays in the app.
 
 ## Using installed plugins
 
-- **Find what a plugin offers:** `action_search {"query":"<plugin or command name>"}` lists its script
+- **Find what a plugin offers:** `action_list` lists its script
   commands (`kind: "plugin"`, id `plugin_script_action:<capability>:<plugin key>`) and pages
-  (`plugin_page_action:<capability>:<plugin key>`). `tool_search {"query":"<words>"}` also lists the
-  operations plugins offer agents, `plugin.<plugin key>.<name>` with their schema; `tool_search {}` lists
-  every name. Neither kind is in the tool list. A script command or page takes no arguments:
+  (`plugin_page_action:<capability>:<plugin key>`). `tool_list {"group":"Plugins"}` lists the
+  operations plugins offer agents, `plugin.<plugin key>.<name>`, and `tool_describe` gives one's schema. Neither kind is in the tool list. A script command or page takes no arguments:
   `action_run` refuses `args` for one.
 - **Run a script command:** `action_run {"id":"<capability name>"}` (or the full id) →
   `{"message":"Script plugin started."}`. It runs on its own; its result arrives as a notification:
@@ -118,7 +117,7 @@ class TallestObject(orca.base):
                                 changes=False)
 ```
 
-Capability bases (each needs `get_name()`; look the rest up with `script_search_api`):
+Capability bases (each needs `get_name()`; look the rest up with `script_describe_api`):
 
 | Base | Entry | Runs |
 |---|---|---|
@@ -131,7 +130,7 @@ Capability bases (each needs `get_name()`; look the rest up with `script_search_
 - **Results:** `orca.ExecutionResult.success(message)`, `.skipped(message)`,
   `.failure(orca.PluginResult.RecoverableError, message)`; the message is what the person sees.
 - **Hooks on any capability:** `on_load()`, `on_unload()`, and `on_lifecycle_event(self, event, ctx)`
-  for project, slicing, object, plate, preset and printer events (`script_search_api {"query":"LifecycleEvent"}`
+  for project, slicing, object, plate, preset and printer events (`script_describe_api {"name":"orca.LifecycleEvent"}`
   lists them; slicing events come on a background thread). A change made through the tools raises
   them as the GUI's does (`project_new` sends `NewProject`), so a handler can be tested with tool
   calls. [ref]
@@ -153,7 +152,7 @@ Capability bases (each needs `get_name()`; look the rest up with `script_search_
 
 The plugin developer guide and API pages are in the OrcaSlicer wiki
 (https://github.com/OrcaSlicer/OrcaSlicer_WIKI/tree/main/developer_reference/plugin_development). Where
-the guide and `script_search_api` differ, `script_search_api` describes the running build.
+the guide and `script_describe_api` differ, `script_describe_api` describes the running build.
 
 ## Install, run, change, debug
 
