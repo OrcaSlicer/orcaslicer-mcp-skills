@@ -12,8 +12,9 @@ description: "Use OrcaSlicer through its MCP server (tools named mcp__orcaslicer
    `select:mcp__orcaslicer__app_state,mcp__orcaslicer__object_list,mcp__orcaslicer__settings_set,mcp__orcaslicer__settings_get,mcp__orcaslicer__plate_slice,mcp__orcaslicer__project_export`;
    add `project_import`, `object_transform`, `part_add`, `object_arrange`, `object_select` and the other
    `object_` commands for scene work, `preset_select`, `preset_save`, `preset_list` for presets,
-   `tool_search` and `tool_call` when unsure what does something and for the commands the tool list
-   doesn't show (the Design tab's, plugin operations), `script_run`, `script_search_api`, `replay_run`
+   `tool_list`, `tool_describe` and `tool_call` when unsure what does something and for the commands the
+   tool list doesn't show (the Design tab's, plugin operations), `script_run`, `script_list_api`,
+   `script_describe_api`, `replay_run`
    for scripts and replays, and `widget_list`, `widget_click`, `widget_set_value`, `mouse_gesture`,
    `app_wait`, `dialog_answer`, `dialog_auto_answer` only for gizmos and dialogs: every loaded schema
    costs on every call.
@@ -67,13 +68,13 @@ description: "Use OrcaSlicer through its MCP server (tools named mcp__orcaslicer
     And what a call sets off can still ask: a STEP file's import options during `project_import`,
     spiral vase's confirmation from `settings_set`, a message when `printer_install` selects a new
     printer (`blocked_by_dialog`).
-  - Not sure which command, action, setting or plugin operation does something:
-    `tool_search {"query":"<a few words>"}` searches them all at once, with the Python API, each
-    match with how to use it. It finds every command, also those the tool list doesn't show (three
-    menu items that take no arguments, the Design tab's and the operations plugins offer,
-    `plugin.<plugin>.<name>`), with such a one's input schema; `{"tool":"<name>"}` gives one's
-    description, schema and examples, `{"group":"Design"}` the names in a group.
-    `tool_call {"tool":"<name>","args":{…}}` runs any of them.
+  - Not sure which command, action, setting or plugin operation does something: the tool list's
+    descriptions cover the commands it shows; `tool_list {}` lists those it doesn't (the menu items
+    that take no arguments, the Design tab's and the operations plugins offer,
+    `plugin.<plugin>.<name>`), `{"group":"Design"}` one group's; `tool_describe {"tool":"<name>"}`
+    gives any one's manual: parameters, rules, examples and the Speed Dial items that run it.
+    `action_list {"section":"<section>"}` lists the Speed Dial's actions, `settings_list_pages` and
+    `settings_list` browse the settings, and `script_list_api` and `script_describe_api` the Python API. `tool_call {"tool":"<name>","args":{…}}` runs any command.
 - **Exact shapes** (these are what runs got wrong):
   - One camera per call: `view_set {"camera":"top"}`, then `view_set {"camera":"fit_selection"}`.
     Between the named directions: `view_set {"camera":"front","orbit":[30,20]}` (yaw, pitch in degrees),
@@ -96,9 +97,10 @@ description: "Use OrcaSlicer through its MCP server (tools named mcp__orcaslicer
 - **Verify through state, not pictures:** `object_list`, `plate_list`, `settings_get`, the `plate_slice`
   reply, `plate_slice_stats`, exported files. Take a screenshot only when the user wants an image.
 - **Settings:**
-  - Find a key, what a setting does, or which one controls an effect: `settings_get {"query":"stringing"}`
-    (a few distinctive words) or `{"keys":[…]}`, with no type: it looks through the process, filament
-    and printer settings. Each item has its `type` (the one `settings_set` needs), its value, and in
+  - What a setting does: `settings_get {"keys":[…]}` with no type looks the keys up among the process,
+    filament and printer settings. Which one controls an effect: `settings_list_pages {"type":"process"}`
+    lists the tab's pages and groups, and `settings_list {"type":"process","where":"Speed > Travel speed"}`
+    a group's settings with what each does. Each item has its `type` (the one `settings_set` needs), its value, and in
     `meta` the label, `description` (the full tooltip), `where` (page > group) and enum `values` with
     their `labels` (write the value). Check it before changing a setting you don't know.
   - Tuning (stronger, faster, less stringing): `settings_list {"type":"process","where":"?"}` names no

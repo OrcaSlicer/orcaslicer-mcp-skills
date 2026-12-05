@@ -6,9 +6,8 @@ and its reply is `{"result":{…}}`. A replay step or a script's `orca.host.tool
 command itself (`{"tool":"extrude","args":{…}}`). The CAD feature must be on when OrcaSlicer starts
 (Preferences > Features, then a restart, or `--cad` on its command line; `app_state.design_tab` says
 so, and `cad_note` how to turn it on).
-Look up a command's arguments and examples with `tool_search {"tool":"extrude"}`, find one with
-`tool_search {"group":"Design","query":"sketch"}` (each match with its schema), and list every
-name with `tool_search {"group":"Design"}`; `tool_search`' own description lists them by heading.
+Look up a command's arguments and examples with `tool_describe {"tool":"extrude"}`, and list every
+Design command, under its heading and with what it does, with `tool_list {"group":"Design"}`.
 
 ## Names
 
@@ -24,7 +23,7 @@ name with `tool_search {"group":"Design"}`; `tool_search`' own description lists
   other way round. [ref] An argument a command does not take is refused where its schema closes its
   list of arguments (`extrude`, `fillet`, `hole`, `rename_selected`); many others (`helix`, `shell`,
   `body_transform`, `construct_plane`, the reads `describe_design`, `body_describe`) ignore it, so
-  check each name against `tool_search {"tool":…}` before relying on it.
+  check each name against `tool_describe {"tool":…}` before relying on it.
 
 ## Two forms
 
@@ -76,7 +75,7 @@ name with `tool_search {"group":"Design"}`; `tool_search`' own description lists
   is open ("Design tab busy: a sketch is open in the Design tab" for
   `fillet {"edges":[0],"radius":1,"body":0}` in a sketch); the sketch commands work on the open
   sketch. [ref]
-- `tool_search {"tool":…}` shows which form a command has: `silent` in its schema for both; no
+- `tool_describe {"tool":…}` shows which form a command has: `silent` in its schema for both; no
   arguments at all for one that only does what its menu item does (`rename_selected`,
   `zoom_to_selection`);
   neither for one with a silent form only, which runs whatever it is given (`describe_design`,

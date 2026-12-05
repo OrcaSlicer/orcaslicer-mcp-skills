@@ -6,9 +6,10 @@
   process, filament and printer settings: the item's `type` (the one `settings_set` takes), `value`,
   and `meta` with the label, `description` (the whole tooltip), `where` (page > group in that tab), and
   for enums `values` with their `labels`. [ref]
-- Which setting controls something: `settings_get {"query":"ooze travel"}`, a few distinctive words
-  matched in keys, labels and descriptions, best first (20 unless `limit`; `"type":"filament"` narrows
-  it). [ref] Read another preset without selecting it: `"type":"process","preset":"0.16mm Optimal @BBL X1C"`.
+- Which setting controls something: `settings_list_pages {"type":"process"}` lists the pages of a tab and
+  the groups on each (`"type":"filament"` or `"printer"` for theirs), and
+  `settings_list {"type":"process","where":"Speed > Travel speed"}` lists a group's settings with their
+  values and what each does. [ref] Read another preset without selecting it: `"type":"process","preset":"0.16mm Optimal @BBL X1C"`.
 - Whole view for tuning: `settings_list {"type":"process","where":"?"}` names no group, so its error
   lists every page > group of the process in `groups` (`"type":"filament"` or `"printer"` for theirs);
   `{"type":"process","where":"Strength > Infill"}` returns that group in full. Read groups: a whole page

@@ -65,7 +65,7 @@ Talk to the app in two ways:
 3. `project_open {"path":"/abs/work/issue.3mf"}` (a project, with its presets and plates;
    `"discard_changes":true` over a modified project); `project_import {"paths":[…]}` for its objects
    only.
-4. Configure with `preset_list` / `preset_select` and `settings_get {"query":…}` /
+4. Configure with `preset_list` / `preset_select` and `settings_get {"keys":[…]}` /
    `settings_set` (the SKILL.md and `references/settings.md`).
 5. Do the steps with commands, then the GUI tools (the area references).
 6. `plate_slice {}`; read `status` and `plates[].outcome`, the statistics, `plate_slice_stats`.
@@ -189,7 +189,7 @@ A new feature MCP should reach is a command, named for its place, then its verb 
 from without asking. Where a menu item does the job, the item is an action of the command, with the
 arguments that pick its variant: a call with exactly those arguments does what the item does, asking
 where it asks, and any other call runs from its arguments. Every command is in one catalog, which
-`tools/list`, `tool_search` and `tool_call` reach by name. What the command does (its checks, its
+`tools/list`, `tool_list`, `tool_describe` and `tool_call` reach by name. What the command does (its checks, its
 refusals and their wording, its undo snapshot) goes into an operation in
 `src/slic3r/GUI/Operations/` that the command and the menu item's GUI code both call. A new or changed
 command changes the command reference, `tests/data/command_catalog.json`, which a unit test compares
