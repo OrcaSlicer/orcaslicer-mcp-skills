@@ -17,10 +17,10 @@ description: "Use OrcaSlicer through its MCP server (tools named mcp__orcaslicer
    for scripts and replays, and `widget_list`, `widget_click`, `widget_set_value`, `mouse_gesture`,
    `app_wait`, `dialog_answer`, `dialog_auto_answer` only for gizmos and dialogs: every loaded schema
    costs on every call.
-2. Call `app_state`: ready, tab, presets, objects, plates, the `selection`, open `dialogs`, the open
-   `gizmo`, `jobs`, whether Python scripts run unrestricted (`python.scripts_unrestricted`) and whether
-   the Design tab is on (`design_tab`; when its commands don't run, `cad_note` says how the person
-   turns it on).
+2. Call `app_state`: ready, tab (the id `view_set {"tab"}` takes: `device` for the Device tab),
+   presets, objects, plates, the `selection`, open `dialogs`, the open `gizmo`, `jobs`, whether Python
+   scripts run unrestricted (`python.scripts_unrestricted`) and whether the Design tab is on
+   (`design_tab`; when its commands don't run, `cad_note` says how the person turns it on).
 3. **No OrcaSlicer tools at all** means the app is not connected: the user turns on Preferences >
    General > AI features > MCP server and adds it ("Add to an agent"); in an OrcaSlicer checkout, read
    `references/development.md`.
