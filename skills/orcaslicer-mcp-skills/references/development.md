@@ -234,6 +234,9 @@ with the catalog (`docs/HLSD/mcp-server.md`, "Making a feature reachable" and "T
   captured.
 - The app takes the foreground briefly at start. The GUI tools synthesize input inside the app and
   never move the real pointer. The harness gives the instance its own WebView2 profile.
+- `window_set {"raise":true}` brings the window in front of the app's own windows only: while you
+  use another app, Windows keeps that app in front (the taskbar button may flash) and `active` reads
+  false. No GUI tool needs the window in front.
 
 ## macOS notes
 
